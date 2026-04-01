@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="display: flex;">
+        <div style="width: 600px">
+            <canvas id="PrimeiroGrafico"></canvas>
+        </div>
+        <div style="width: 600px">
+            <canvas id="SegundoGrafico"></canvas>
+        </div>
+    </div>
+
+
+</body>
+</html>
+<script>
+    (async function() {
+    const dadoPrimeiroGrafico = [
+        { horario: '12:00', temperatura: 30, umidade: 80 },
+        { horario: '13:00', temperatura: 29, umidade: 82 },
+        { horario: '14:00', temperatura: 28, umidade: 80 },
+        { horario: '15:00', temperatura: 25, umidade: 85 },
+        { horario: '16:00', temperatura: 22, umidade: 80 },
+        { horario: '17:00', temperatura: 23, umidade: 83 }
+    ]
+
+    const dadoSegundoGrafico = [
+        { mes: 'Janeiro', temperaturaMedia: 22, umidadeMedia: 90 },
+        { mes: 'Fevereiro', temperaturaMedia: 24, umidadeMedia: 89 },
+        { mes: 'Março', temperaturaMedia: 27, umidadeMedia: 93 },
+        { mes: 'Abril', temperaturaMedia: 23, umidadeMedia: 87 },
+        { mes: 'Maio', temperaturaMedia: 20, umidadeMedia: 88 },
+        { mes: 'Junho', temperaturaMedia: 18, umidadeMedia: 82 }
+    ]
+
+    new Chart(document.getElementById('PrimeiroGrafico'),{
+          type: 'line',
+          data: {
+            labels: dadoPrimeiroGrafico.map(row => row.horario),
+            datasets: [
+                {
+                    label: 'Temperatura',
+                    data: dadoPrimeiroGrafico.map(row => row.temperatura),
+                    backgroundColor: '#FF6283',
+                    borderColor: '#FF6283'
+                },
+                {
+                    label: 'Umidade',
+                    data: dadoPrimeiroGrafico.map(row => row.umidade),
+                    backgroundColor: '#36A2EC',
+                    borderColor: '#36A2EC'
+                }
+            ]
+          }
+        }
+    )
+
+    new Chart(document.getElementById('SegundoGrafico'),{
+          type: 'bar',
+          data: {
+            labels: dadoSegundoGrafico.map(row => row.mes),
+            datasets: [
+                {
+                    label: 'Temperatura Média',
+                    data: dadoSegundoGrafico.map(row => row.temperaturaMedia),
+                    backgroundColor: '#FF6283'
+                },
+                {
+                    label: 'Umidade Média',
+                    data: dadoSegundoGrafico.map(row => row.umidadeMedia),
+                    backgroundColor: '#36A2EC'
+                }
+            ]
+          }
+        }
+    )
+})();
+</script>
+
+
